@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract cybersecurity digital grid background",
+      "imageUrl": "https://picsum.photos/seed/cyber-grid/1920/1080",
+      "imageHint": "cybersecurity grid"
+    },
+    {
+      "id": "login-visual",
+      "description": "Futuristic security shield icon",
+      "imageUrl": "https://picsum.photos/seed/security/800/800",
+      "imageHint": "security shield"
+    }
+  ]
+}

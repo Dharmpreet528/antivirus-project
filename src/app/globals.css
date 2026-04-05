@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 214 30% 6%;
+    --foreground: 210 40% 92%;
+    --card: 214 28% 10%;
+    --card-foreground: 210 40% 92%;
+    --popover: 214 28% 10%;
+    --popover-foreground: 210 40% 92%;
+    --primary: 171 100% 48%;
+    --primary-foreground: 214 30% 6%;
+    --secondary: 214 28% 10%;
+    --secondary-foreground: 171 100% 48%;
+    --muted: 214 25% 16%;
+    --muted-foreground: 215 14% 56%;
+    --accent: 82 86% 53%;
+    --accent-foreground: 214 30% 6%;
+    --destructive: 350 100% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 16%;
+    --input: 215 25% 16%;
+    --ring: 171 100% 48%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    font-family: 'Lexend', sans-serif;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lexend', sans-serif;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0, 245, 212, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(158, 240, 26, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lexend', sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+.cyber-panel {
+  @apply bg-card/80 backdrop-blur-md border border-border/50 relative overflow-hidden;
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 245, 212, 0.05);
+}
+
+.cyber-panel::before {
+  content: '';
+  @apply absolute top-0 left-0 w-full h-[1px];
+  background: linear-gradient(to right, transparent, rgba(0, 245, 212, 0.4), transparent);
+}
+
+.glitch-text {
+  text-shadow: 2px 0 rgba(0, 245, 212, 0.5), -2px 0 rgba(158, 240, 26, 0.5);
+}
+
+.data-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0, 245, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 245, 212, 0.04) 1px, transparent 1px);
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 245, 212, 0.15), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: 0% }
+  100% { top: 100% }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f5d4;
+}
